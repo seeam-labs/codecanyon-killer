@@ -11,6 +11,7 @@ export default function Register() {
         email: '',
         password: '',
         password_confirmation: '',
+        role: 'buyer',
     });
 
     const submit = (e) => {
@@ -100,6 +101,35 @@ export default function Register() {
                         message={errors.password_confirmation}
                         className="mt-2"
                     />
+                </div>
+
+                <div className="mt-4">
+                    <InputLabel value="I want to" />
+                    <div className="mt-2 grid grid-cols-2 gap-3">
+                        <button
+                            type="button"
+                            onClick={() => setData('role', 'buyer')}
+                            className={`p-3 rounded-lg border text-sm font-medium transition ${
+                                data.role === 'buyer'
+                                    ? 'border-indigo-500 bg-indigo-500/10 text-indigo-400 dark:text-indigo-300'
+                                    : 'border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'
+                            }`}
+                        >
+                            Buy Products
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setData('role', 'seller')}
+                            className={`p-3 rounded-lg border text-sm font-medium transition ${
+                                data.role === 'seller'
+                                    ? 'border-indigo-500 bg-indigo-500/10 text-indigo-400 dark:text-indigo-300'
+                                    : 'border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'
+                            }`}
+                        >
+                            Sell Products
+                        </button>
+                    </div>
+                    <InputError message={errors.role} className="mt-2" />
                 </div>
 
                 <div className="mt-4 flex items-center justify-end">
