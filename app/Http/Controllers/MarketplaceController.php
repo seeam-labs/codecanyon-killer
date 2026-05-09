@@ -52,7 +52,7 @@ class MarketplaceController extends Controller
         return Inertia::render('Marketplace/Index', [
             'products' => $query->paginate(12)->withQueryString(),
             'categories' => Category::withCount('products')->get(),
-            'filters' => $request->only(['search', 'category', 'sort', 'min_price', 'max_price']),
+            'filters' => (object) $request->only(['search', 'category', 'sort', 'min_price', 'max_price']),
         ]);
     }
 

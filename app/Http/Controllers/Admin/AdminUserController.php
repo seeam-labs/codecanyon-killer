@@ -28,7 +28,7 @@ class AdminUserController extends Controller
 
         return Inertia::render('Admin/Users', [
             'users' => $query->latest()->paginate(15)->withQueryString(),
-            'filters' => $request->only(['role', 'search']),
+            'filters' => (object) $request->only(['role', 'search']),
         ]);
     }
 

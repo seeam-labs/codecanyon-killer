@@ -25,7 +25,7 @@ class AdminProductController extends Controller
 
         return Inertia::render('Admin/Products', [
             'products' => $query->latest()->paginate(15)->withQueryString(),
-            'filters' => $request->only(['status', 'search']),
+            'filters' => (object) $request->only(['status', 'search']),
         ]);
     }
 

@@ -21,7 +21,7 @@ class AdminWithdrawalController extends Controller
 
         return Inertia::render('Admin/Withdrawals', [
             'withdrawals' => $query->latest()->paginate(15)->withQueryString(),
-            'filters' => $request->only(['status']),
+            'filters' => (object) $request->only(['status']),
         ]);
     }
 
